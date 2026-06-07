@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.idea/
+.vscode/
+
+/.git-legacy/
+/backend/target/
+/frontend/dist/
+/frontend/node_modules/
