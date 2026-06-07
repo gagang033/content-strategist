@@ -64,7 +64,7 @@ public class GeminiContentIdeaGenerator implements ContentIdeaGenerator {
                             "temperature", 1.0,
                             "topK", 40,
                             "topP", 0.95,
-                            "maxOutputTokens", 4096
+                            "maxOutputTokens", 8192
                     ),
                     "systemInstruction", Map.of(
                             "parts", List.of(Map.of(
@@ -120,7 +120,7 @@ public class GeminiContentIdeaGenerator implements ContentIdeaGenerator {
             return parseStructuredOutput(jsonText);
         } catch (Exception exception) {
             var url = "https://generativelanguage.googleapis.com/v1beta/models/" + properties.model() + ":generateContent?key=***";
-            logger.error("Gemini API call failed. URL: {}, Model: {}, Error: {}", url, properties.model(), exception.getMessage(), exception);
+            logger.error("Gemini API call failed. URL: {}, Model: {}, Error: {}", url, properties.model(), exception.getMessage());
             throw new IllegalStateException("Could not generate ideas with Gemini: " + exception.getMessage(), exception);
         }
     }
@@ -133,7 +133,7 @@ public class GeminiContentIdeaGenerator implements ContentIdeaGenerator {
             var ideas = objectMapper.convertValue(root.get("ideas"), new TypeReference<List<ContentIdea>>() {});
             return new ContentIdeaResponse(ideas);
         } catch (Exception exception) {
-            logger.error("Failed to parse Gemini response. Raw text: {}, Error: {}", text, exception.getMessage(), exception);
+            logger.error("Failed to parse Gemini response. Raw text: {}, Error: {}", text, exception.getMessage());
             throw new IllegalStateException("Could not parse Gemini structured output: " + exception.getMessage(), exception);
         }
     }

@@ -66,11 +66,15 @@ Response:
 }
 ```
 
-## OpenAI Integration
+## AI Provider Integration
 
-The backend uses the OpenAI Responses API at `POST /v1/responses` and requests structured JSON output with a JSON schema. This follows OpenAI's current guidance that the Responses API creates model responses and that Structured Outputs can constrain output to a supplied JSON schema.
+The backend supports both **OpenAI** and **Google Gemini** for content idea generation.
 
-If `OPENAI_API_KEY` is not set, the app uses a deterministic fallback generator so the MVP still runs locally.
+**OpenAI**: Uses the Responses API at `POST /v1/responses` with structured JSON output and JSON schema constraints.
+
+**Gemini**: Uses the Generative Language API for structured generation.
+
+If neither `OPENAI_API_KEY` nor `GEMINI_API_KEY` is set, the app uses a deterministic fallback generator so the MVP still runs locally.
 
 ## Setup
 
@@ -81,7 +85,7 @@ Requirements:
 - Java 21
 - Maven 3.9+
 
-Run without OpenAI:
+Run without AI provider (fallback generator):
 
 ```bash
 cd backend
@@ -94,6 +98,14 @@ Run with OpenAI:
 cd backend
 export OPENAI_API_KEY="sk-your-key"
 export OPENAI_MODEL="gpt-4o-mini"
+mvn spring-boot:run
+```
+
+Run with Gemini:
+
+```bash
+cd backend
+export GEMINI_API_KEY="your-gemini-key"
 mvn spring-boot:run
 ```
 
@@ -116,8 +128,17 @@ Frontend runs at `http://localhost:5173`.
 
 ### Docker
 
+**With OpenAI:**
+
 ```bash
 export OPENAI_API_KEY="sk-your-key"
+docker compose up --build
+```
+
+**With Gemini:**
+
+```bash
+export GEMINI_API_KEY="your-gemini-key"
 docker compose up --build
 ```
 
