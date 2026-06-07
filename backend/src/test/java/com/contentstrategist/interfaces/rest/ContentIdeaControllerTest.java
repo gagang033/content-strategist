@@ -5,6 +5,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.contentstrategist.application.service.ContentIdeaGeneratorFactory;
 import com.contentstrategist.application.service.ContentIdeaService;
 import com.contentstrategist.application.service.FallbackContentIdeaGenerator;
 import org.junit.jupiter.api.Test;
@@ -15,7 +16,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(ContentIdeaController.class)
-@Import({ContentIdeaService.class, FallbackContentIdeaGenerator.class, ApiExceptionHandler.class, CorsConfiguration.class})
+@Import({ContentIdeaService.class, FallbackContentIdeaGenerator.class, ContentIdeaGeneratorFactory.class, ApiExceptionHandler.class, CorsConfiguration.class})
 class ContentIdeaControllerTest {
 
     @Autowired
